@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TONMAN</title>
+<meta name="claude:search" content="A y2k anime-core personal homepage in red, sky blue and yellow with a math-graph sky that ripples when tapped and physical letters spelling tonman stuff that you can drag and throw. It has a retro Windows-style minesweeper, draggable photo stickers over a grainy riso-print collage background in blue, red, pink and yellow with drifting outlined clouds and kana, and a yume creators section. Its Rainy Day editor turns two character photos into a short rainy anime clip with an umbrella and downloads it as video.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;800&family=Mochiy+Pop+One&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="ascii" aria-hidden="true" hidden></canvas>
+<canvas id="letters" aria-hidden="true"></canvas>
+<div id="deco" class="deco" aria-hidden="true"></div>
+
+<main id="home" class="view">
+  <div class="wrap">
+    <div class="shelf solid" aria-hidden="true"></div>
+    <div class="grid2">
+      <section class="frame win solid" aria-label="Minesweeper">
+        <div class="win-t">mine.exe<span class="b"><i></i><i></i></span></div>
+        <div class="win-c">
+          <div class="ms">
+            <div class="ms-top">
+              <span class="led" id="msLeft">000</span>
+              <button class="face" id="msFace" type="button" aria-label="New game">(^_^)</button>
+              <button class="flagbtn" id="msFlag" type="button" aria-pressed="false" aria-label="Flag mode">⚑</button>
+              <span class="led" id="msTime">000</span>
+            </div>
+            <div class="ms-b" id="msBoard" role="grid" aria-label="Minefield"></div>
+          </div>
+          <p class="ms-note">right click / hold = ⚑</p>
+        </div>
+      </section>
+
+      <section class="frame win solid" aria-label="yume creators">
+        <div class="win-t">yume creators<span class="b"><i></i><i></i></span></div>
+        <div class="win-c">
+          <a class="rdlink" href="#rainy-day">rainy day <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<section id="rainy" class="view" hidden aria-label="Rainy day editor">
+  <div class="phr" id="phr" aria-hidden="true"></div>
+  <div class="rd">
+    <div class="rd-h">
+      <a class="back" href="#home">← tonman</a>
+      <h1 class="rd-logo">rainy day</h1>
+    </div>
+    <div class="rd-g">
+      <div class="frame win">
+        <div class="win-t">preview.avi<span class="b"><i></i><i></i></span></div>
+        <div class="stage">
+          <div class="screen" id="screen"><canvas id="pv" width="720" height="1280"></canvas></div>
+          <div class="ctrl">
+            <button class="btn sm red" id="play" type="button" aria-label="Pause">❚❚</button>
+            <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Timeline">
+            <span class="tm" id="tm">0.0s</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <section class="frame win box">
+          <div class="win-t">1 · characters</div>
+          <div class="win-c">
+            <div class="slots" id="slots"></div>
+            <p class="msg">drag the pink box onto the eyes ♡ corner = size</p>
+          </div>
+        </section>
+        <section class="frame win box">
+          <div class="win-t">2 · mood</div>
+          <div class="win-c">
+            <div class="seg mood" id="mood" role="group" aria-label="Mood">
+              <button class="btn" type="button" data-mood="silly" aria-pressed="true">silly</button>
+              <button class="btn" type="button" data-mood="sad" aria-pressed="false">sad</button>
+              <button class="btn" type="button" data-mood="tsundere" aria-pressed="false">tsundere</button>
+            </div>
+          </div>
+        </section>
+        <section class="frame win box">
+          <div class="win-t">3 · settings</div>
+          <div class="win-c">
+            <div class="f"><span>umbrella</span>
+              <div class="seg" id="holder" role="group" aria-label="Who holds the umbrella">
+                <button class="btn" type="button" data-v="0" aria-pressed="true">oc</button>
+                <button class="btn" type="button" data-v="1" aria-pressed="false">f/o</button>
+              </div></div>
+            <div class="f"><span>format</span>
+              <div class="seg" id="fmt" role="group" aria-label="Video format">
+                <button class="btn" type="button" data-v="9:16" aria-pressed="true">9:16</button>
+                <button class="btn" type="button" data-v="1:1" aria-pressed="false">1:1</button>
+                <button class="btn" type="button" data-v="16:9" aria-pressed="false">16:9</button>
+              </div></div>
+            <div class="f"><span>umbrella size · drag it in the preview to move</span>
+              <div class="row"><input type="range" id="sUmb" min="0.6" max="1.6" step="0.05" value="1" aria-label="Umbrella size"><button class="btn sm" type="button" id="umbReset">reset</button></div></div>
+            <label class="f"><span>speed</span><input type="range" id="sSpeed" min="0.6" max="1.6" step="0.1" value="1"></label>
+            <label class="f"><span>rain</span><input type="range" id="sRain" min="0.2" max="2" step="0.1" value="1"></label>
+            <label class="f"><span>jelly</span><input type="range" id="sJelly" min="0" max="2" step="0.1" value="1"></label>
+          </div>
+        </section>
+        <section class="frame win box">
+          <div class="win-t">4 · video</div>
+          <div class="win-c">
+            <button class="btn red" id="rec" type="button">♡ make &amp; download video</button>
+            <div class="bar" aria-hidden="true"><i id="recBar"></i></div>
+            <p class="msg" id="recMsg" role="status"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/rainy.js"></script>
+</body>
+</html>
